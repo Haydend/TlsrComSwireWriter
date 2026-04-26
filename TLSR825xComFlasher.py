@@ -593,6 +593,11 @@ def main():
 	if args.run != 0:
 		print('Reset CPU...')		
 		sws_wr_addr_usbcom(serialPort, 0x006f, bytearray([0x22]))  # Reset CPU
+		
+	print('Forcing DTR HIGH')
+	serialPort.setDTR(True)
+	serialPort.setRTS(True)
+		
 	print('-------------------------------------------------------')
 	# Second time slice
 	t2 = time.time()
